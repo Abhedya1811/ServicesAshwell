@@ -1,4 +1,5 @@
 import axios from "axios";
+import api from "./api";
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8080";
 
@@ -40,7 +41,7 @@ export const validateCustomer = (customer) => {
 // ✅ API calls
 export const saveCustomer = async (customer) => {
   validateCustomer(customer);
-  const response = await axios.post(`${BASE_URL}/customers`, customer);
+  const response = await api.post(`${BASE_URL}/customers`, customer);
   return response.data;
 };
 export const getCustomerById = async (id) => {

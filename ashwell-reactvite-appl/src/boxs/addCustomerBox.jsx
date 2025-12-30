@@ -81,6 +81,7 @@ const AddCustomerBox = ({ setShowBox }) => {
     if (user.userPassword !== confirmPassword) {
       setPopupMessage("Passwords do not match!");
       setShowPopup(true);
+      setShowBox(false);
       return;
     }
 

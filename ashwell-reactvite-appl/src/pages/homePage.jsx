@@ -33,6 +33,10 @@ import {
   Computer as ComputerIcon,
   Print as PrintIcon,
   Security as SecurityIcon,
+  ArrowBack as ArrowBackIcon,
+  ArrowForward as ArrowForwardIcon,
+  Pause as PauseIcon,
+  PlayArrow as PlayArrowIcon,
   SupportAgent as SupportIcon,
   LocalShipping as ShippingIcon,
   VerifiedUser as VerifiedIcon,
@@ -164,7 +168,6 @@ const theme = createTheme({
   }
 });
 
-// Enhanced Scroll to top component
 function ScrollTop(props) {
   const { children } = props;
   const trigger = useScrollTrigger({
@@ -277,15 +280,28 @@ function HomePage() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const heroRef = useRef(null);
+const [currentSlide, setCurrentSlide] = useState(0);
   const muiTheme = useTheme();
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 100);
     };
+    const token = localStorage.getItem("token");
+    setIsLoggedIn(!!token);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+  // Add this useEffect after your existing scroll effect (around line 220)
+useEffect(() => {
+  const interval = setInterval(() => {
+    setCurrentSlide((prev) => (prev + 1) % 5);
+  }, 10000); // Change slide every 5 seconds
+
+  return () => clearInterval(interval);
+}, []);
+
 
   const handleDrawerToggle = () => {
     setMobileOpen(!mobileOpen);
@@ -529,6 +545,7 @@ function HomePage() {
                 ))}
                 <Button 
                   variant="contained" 
+                  disabled={!isLoggedIn}
                   color="primary" 
                   sx={{ 
                     ml: 2,
@@ -572,12 +589,13 @@ function HomePage() {
           </Drawer>
         </Box>
 
-        {/* Enhanced Hero Section */}
-        <Box id="back-to-top-anchor" ref={heroRef}>
+              {/* Enhanced Hero Section */}
+              <Box id="back-to-top-anchor" ref={heroRef}>
           <Toolbar />
           <Container maxWidth="xl" sx={{ py: { xs: 8, md: 15 }, position: 'relative' }}>
             <Grid container spacing={6} alignItems="center" sx={{ minHeight: '80vh' }}>
               <Grid item xs={12} md={6}>
+                {/* Hero content */}
                 <Chip 
                   label="🚀 Trusted Since 2010" 
                   color="primary" 
@@ -660,63 +678,484 @@ function HomePage() {
                 </Grid>
               </Grid>
               
-              <Grid item xs={12} md={6}>
-                <Box sx={{ 
-                  display: 'flex', 
-                  justifyContent: 'center', 
-                  alignItems: 'center',
-                  height: '100%',
-                  maxWidth: 1000, 
-                  transform: 'scale(1.2)',
-                  transformOrigin: 'center'
-                }}>
-                  <CircularGallery
-                    images={[
-                      {
-                        src: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
-                        alt: "Tech Innovation",
-                        title: "Innovation",
-                        description: "Cutting-edge solutions"
-                      },
-                      {
-                        src: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
-                        alt: "Digital Technology",
-                        title: "Digital Solutions",
-                        description: "Modern tech services"
-                      },
-                      {
-                        src: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
-                        alt: "Tech Support",
-                        title: "Expert Support",
-                        description: "Professional assistance"
-                      },
-                      {
-                        src: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
-                        alt: "Data Security",
-                        title: "Secure Solutions",
-                        description: "Protected & reliable"
-                      },
-                      {
-                        src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
-                        alt: "Business Growth",
-                        title: "Growth Partner",
-                        description: "Scale your business"
-                      }
-                    ]}
-                    size={800} 
-                    rotationSpeed={30}
-                    autoRotate={true}
-                    showTitles={true}
-                    theme="dark"
-                    imageBorder="2px solid #00e5ff"
-                    titleColor="#00e5ff"
-                    descriptionColor="#69f0ff"
-                  />
-                </Box>
-              </Grid>
+             
             </Grid>
           </Container>
         </Box>
+
+     
+        <Box sx={{
+          width: '100vw',
+          position: 'relative',
+          left: '50%',
+          right: '50%',
+          marginLeft: '-50vw',
+          marginRight: '-50vw',
+          height: { xs: 500, md: 600, lg: 700 },
+          overflow: 'hidden',
+          marginTop: { xs: -8, md: -10 }, // Negative margin to pull it up closer to hero
+          marginBottom: { xs: 4, md: 6 }
+        }}>
+          {/* Full Width Slider Container */}
+          <Box sx={{
+            position: 'relative',
+            width: '100%',
+            height: '100%',
+            overflow: 'hidden'
+          }}>
+            {/* Slider Track */}
+            <Box sx={{
+              display: 'flex',
+              width: '500%',
+              height: '100%',
+              transition: 'transform 0.8s cubic-bezier(0.4, 0, 0.2, 1)',
+              transform: `translateX(-${currentSlide * 20}%)`
+              
+            }}>
+              {/* Slide 1 - Premium Laptops */}
+              <Box sx={{
+    flex: '0 0 20%',
+    height: '100%',
+    position: 'relative',
+    overflow: 'hidden'
+  }}>
+    <Box
+      component="img"
+      src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+      alt="Premium Laptops"
+      sx={{
+        width: '100%',
+        height: '100%',
+        objectFit: 'cover',
+        objectPosition: 'center',
+       filter: 'brightness(0.8)'
+      }}
+    />
+    
+    {/* Content Overlay */}
+    <Box sx={{
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      width: '100%',
+      height: '100%',
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'center',
+      alignItems: 'center',
+      textAlign: 'center',
+      padding: 4,
+      background: 'linear-gradient(135deg, rgba(0,229,255,0.4) 0%, rgba(0,0,0,0.8) 50%, rgba(0,229,255,0.4) 100%)'
+    }}>
+      <Typography variant="h1" sx={{
+        fontWeight: 900,
+        fontSize: { xs: '3rem', md: '4rem', lg: '5rem' },
+        color: 'white',
+        mb: 2,
+        textShadow: '0 4px 20px rgba(0,0,0,0.8)'
+      }}>
+        Premium Laptops
+      </Typography>
+      <Typography variant="h4" sx={{
+        fontWeight: 400,
+        color: 'rgba(255,255,255,0.95)',
+        mb: 4,
+        maxWidth: 800,
+        textShadow: '0 2px 10px rgba(0,0,0,0.5)'
+      }}>
+        Latest models for business & gaming with cutting-edge performance
+      </Typography>
+      <Button
+        variant="contained"
+        size="large"
+        sx={{
+          background: 'linear-gradient(45deg, #00e5ff, #0099cc)',
+          padding: '16px 40px',
+          fontSize: '1.1rem',
+          borderRadius: '50px',
+          boxShadow: '0 8px 32px rgba(0,229,255,0.4)',
+          '&:hover': {
+            transform: 'translateY(-2px)',
+            boxShadow: '0 12px 40px rgba(0,229,255,0.6)'
+          }
+        }}
+      >
+        Explore Collection →
+      </Button>
+    </Box>
+  </Box>
+
+              {/* Slide 2 - Security Systems */}
+  <Box sx={{
+    flex: '0 0 20%',
+    height: '100%',
+    position: 'relative',
+    overflow: 'hidden'
+  }}>
+    <Box
+      component="img"
+      src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+      alt="Security Systems"
+      sx={{
+        width: '100%',
+        height: '100%',
+        objectFit: 'cover',
+        objectPosition: 'center',
+        filter: 'brightness(0.8)'
+      }}
+    />
+    
+    <Box sx={{
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      width: '100%',
+      height: '100%',
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'center',
+      alignItems: 'center',
+      textAlign: 'center',
+      padding: 4,
+      background: 'linear-gradient(135deg, rgba(0,255,136,0.4) 0%, rgba(0,0,0,0.8) 50%, rgba(0,255,136,0.4) 100%)'
+    }}>
+      <Typography variant="h1" sx={{
+        fontWeight: 900,
+        fontSize: { xs: '3rem', md: '4rem', lg: '5rem' },
+        color: 'white',
+        mb: 2,
+        textShadow: '0 4px 20px rgba(0,0,0,0.8)'
+      }}>
+        Security Systems
+      </Typography>
+      <Typography variant="h4" sx={{
+        fontWeight: 400,
+        color: 'rgba(255,255,255,0.95)',
+        mb: 4,
+        maxWidth: 800,
+        textShadow: '0 2px 10px rgba(0,0,0,0.5)'
+      }}>
+        Advanced CCTV solutions with 24/7 monitoring and AI analytics
+      </Typography>
+      <Button
+        variant="contained"
+        size="large"
+        sx={{
+          background: 'linear-gradient(45deg, #00ff88, #00cc66)',
+          padding: '16px 40px',
+          fontSize: '1.1rem',
+          borderRadius: '50px',
+          boxShadow: '0 8px 32px rgba(0,255,136,0.4)',
+          '&:hover': {
+            transform: 'translateY(-2px)',
+            boxShadow: '0 12px 40px rgba(0,255,136,0.6)'
+          }
+        }}
+      >
+        Secure Your Space →
+      </Button>
+    </Box>
+  </Box>
+
+  {/* Slide 3 - Technical Support */}
+  <Box sx={{
+    flex: '0 0 20%',
+    height: '100%',
+    position: 'relative',
+    overflow: 'hidden'
+  }}>
+    <Box
+      component="img"
+      src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+      alt="Technical Support"
+      sx={{
+        width: '100%',
+        height: '100%',
+        objectFit: 'cover',
+        objectPosition: 'center',
+        filter: 'brightness(0.7)'
+      }}
+    />
+    
+    <Box sx={{
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      width: '100%',
+      height: '100%',
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'center',
+      alignItems: 'center',
+      textAlign: 'center',
+      padding: 4,
+      background: 'linear-gradient(135deg, rgba(255,64,129,0.4) 0%, rgba(0,0,0,0.8) 50%, rgba(255,64,129,0.4) 100%)'
+    }}>
+      <Typography variant="h1" sx={{
+        fontWeight: 900,
+        fontSize: { xs: '3rem', md: '4rem', lg: '5rem' },
+        color: 'white',
+        mb: 2,
+        textShadow: '0 4px 20px rgba(0,0,0,0.8)'
+      }}>
+        24/7 Support
+      </Typography>
+      <Typography variant="h4" sx={{
+        fontWeight: 400,
+        color: 'rgba(255,255,255,0.9)',
+        mb: 4,
+        maxWidth: 800,
+        textShadow: '0 2px 10px rgba(0,0,0,0.5)'
+      }}>
+        Round-the-clock expert technical assistance for all your needs
+      </Typography>
+      <Button
+        variant="contained"
+        size="large"
+        sx={{
+          background: 'linear-gradient(45deg, #ff4081, #c60055)',
+          padding: '16px 40px',
+          fontSize: '1.1rem',
+          borderRadius: '50px',
+          boxShadow: '0 8px 32px rgba(255,64,129,0.4)',
+          '&:hover': {
+            transform: 'translateY(-2px)',
+            boxShadow: '0 12px 40px rgba(255,64,129,0.6)'
+          }
+        }}
+      >
+        Get Support Now →
+      </Button>
+    </Box>
+  </Box>
+
+  {/* Slide 4 - Printing Solutions */}
+  <Box sx={{
+    flex: '0 0 20%',
+    height: '100%',
+    position: 'relative',
+    overflow: 'hidden'
+  }}>
+    <Box
+      component="img"
+      src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+      alt="Printing Solutions"
+      sx={{
+        width: '100%',
+        height: '100%',
+        objectFit: 'cover',
+        objectPosition: 'center',
+        filter: 'brightness(0.7)'
+      }}
+    />
+    
+    <Box sx={{
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      width: '100%',
+      height: '100%',
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'center',
+      alignItems: 'center',
+      textAlign: 'center',
+      padding: 4,
+      background: 'linear-gradient(135deg, rgba(255,187,0,0.4) 0%, rgba(0,0,0,0.8) 50%, rgba(255,187,0,0.4) 100%)'
+    }}>
+      <Typography variant="h1" sx={{
+        fontWeight: 900,
+        fontSize: { xs: '3rem', md: '4rem', lg: '5rem' },
+        color: 'white',
+        mb: 2,
+        textShadow: '0 4px 20px rgba(0,0,0,0.8)'
+      }}>
+        Printing Solutions
+      </Typography>
+      <Typography variant="h4" sx={{
+        fontWeight: 400,
+        color: 'rgba(255,255,255,0.9)',
+        mb: 4,
+        maxWidth: 800,
+        textShadow: '0 2px 10px rgba(0,0,0,0.5)'
+      }}>
+        High-quality printers & scanners for professional output
+      </Typography>
+      <Button
+        variant="contained"
+        size="large"
+        sx={{
+          background: 'linear-gradient(45deg, #ffbb00, #ff8800)',
+          padding: '16px 40px',
+          fontSize: '1.1rem',
+          borderRadius: '50px',
+          boxShadow: '0 8px 32px rgba(255,187,0,0.4)',
+          '&:hover': {
+            transform: 'translateY(-2px)',
+            boxShadow: '0 12px 40px rgba(255,187,0,0.6)'
+          }
+        }}
+      >
+        View Printers →
+      </Button>
+    </Box>
+  </Box>
+
+  {/* Slide 5 - Networking */}
+  <Box sx={{
+    flex: '0 0 20%',
+    height: '100%',
+    position: 'relative',
+    overflow: 'hidden'
+  }}>
+    <Box
+      component="img"
+      src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+      alt="Networking"
+      sx={{
+        width: '100%',
+        height: '100%',
+        objectFit: 'cover',
+        objectPosition: 'center',
+        filter: 'brightness(0.7)'
+      }}
+    />
+    
+    <Box sx={{
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      width: '100%',
+      height: '100%',
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'center',
+      alignItems: 'center',
+      textAlign: 'center',
+      padding: 4,
+      background: 'linear-gradient(135deg, rgba(156,39,176,0.4) 0%, rgba(0,0,0,0.8) 50%, rgba(156,39,176,0.4) 100%)'
+    }}>
+      <Typography variant="h1" sx={{
+        fontWeight: 900,
+        fontSize: { xs: '3rem', md: '4rem', lg: '5rem' },
+        color: 'white',
+        mb: 2,
+        textShadow: '0 4px 20px rgba(0,0,0,0.8)'
+      }}>
+        Networking
+      </Typography>
+      <Typography variant="h4" sx={{
+        fontWeight: 400,
+        color: 'rgba(255,255,255,0.9)',
+        mb: 4,
+        maxWidth: 800,
+        textShadow: '0 2px 10px rgba(0,0,0,0.5)'
+      }}>
+        Complete business infrastructure solutions for seamless operations
+      </Typography>
+      <Button
+        variant="contained"
+        size="large"
+        sx={{
+          background: 'linear-gradient(45deg, #9c27b0, #673ab7)',
+          padding: '16px 40px',
+          fontSize: '1.1rem',
+          borderRadius: '50px',
+          boxShadow: '0 8px 32px rgba(156,39,176,0.4)',
+          '&:hover': {
+            transform: 'translateY(-2px)',
+            boxShadow: '0 12px 40px rgba(156,39,176,0.6)'
+          }
+        }}
+      >
+        Build Network →
+      </Button>
+    </Box>
+  </Box>
+            </Box>
+
+            {/* Navigation Dots - Positioned at bottom */}
+            <Box sx={{
+              position: 'absolute',
+              bottom: 40,
+              left: '50%',
+              transform: 'translateX(-50%)',
+              display: 'flex',
+              gap: 1.5,
+              zIndex: 20
+            }}>
+              {[0, 1, 2, 3, 4].map((dot) => (
+                <Box
+                  key={dot}
+                  onClick={() => setCurrentSlide(dot)}
+                  sx={{
+                    width: dot === currentSlide ? 40 : 12,
+                    height: 12,
+                    borderRadius: 6,
+                    bgcolor: dot === currentSlide ? 'primary.main' : 'rgba(255, 255, 255, 0.5)',
+                    cursor: 'pointer',
+                    transition: 'all 0.3s ease',
+                    boxShadow: '0 2px 10px rgba(0,0,0,0.3)',
+                    '&:hover': {
+                      bgcolor: 'primary.light',
+                      transform: 'scale(1.2)'
+                    }
+                  }}
+                />
+              ))}
+            </Box>
+
+            {/* Navigation Arrows */}
+            <IconButton
+              onClick={() => setCurrentSlide((prev) => (prev - 1 + 5) % 5)}
+              sx={{
+                position: 'absolute',
+                left: 30,
+                top: '50%',
+                transform: 'translateY(-50%)',
+                bgcolor: 'rgba(0, 0, 0, 0.6)',
+                color: 'white',
+                zIndex: 20,
+                backdropFilter: 'blur(10px)',
+                border: '2px solid rgba(0, 229, 255, 0.3)',
+                width: 60,
+                height: 60,
+                '&:hover': {
+                  bgcolor: 'primary.main',
+                  transform: 'translateY(-50%) scale(1.1)'
+                }
+              }}
+            >
+              <ArrowBackIcon fontSize="large" />
+            </IconButton>
+
+            <IconButton
+              onClick={() => setCurrentSlide((prev) => (prev + 1) % 5)}
+              sx={{
+                position: 'absolute',
+                right: 30,
+                top: '50%',
+                transform: 'translateY(-50%)',
+                bgcolor: 'rgba(0, 0, 0, 0.6)',
+                color: 'white',
+                zIndex: 20,
+                backdropFilter: 'blur(10px)',
+                border: '2px solid rgba(0, 229, 255, 0.3)',
+                width: 60,
+                height: 60,
+                '&:hover': {
+                  bgcolor: 'primary.main',
+                  transform: 'translateY(-50%) scale(1.1)'
+                }
+              }}
+            >
+              <ArrowForwardIcon fontSize="large" />
+            </IconButton>
+          </Box>
+        </Box>
+
+      
+      
 
      {/* Enhanced Services Section with Spotlight Cards */}
 <Container maxWidth="xl" sx={{ py: 10 }}>

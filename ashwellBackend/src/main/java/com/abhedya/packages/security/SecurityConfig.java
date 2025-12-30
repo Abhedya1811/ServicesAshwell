@@ -3,6 +3,7 @@ package com.abhedya.packages.security;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -25,7 +26,9 @@ public class SecurityConfig {
             .cors()
             .and()
             .authorizeHttpRequests(auth -> auth
+                .requestMatchers(HttpMethod.POST, "/**").permitAll()
                 .requestMatchers("/users/login").permitAll()
+                .requestMatchers("/customers").permitAll()
                 .anyRequest().authenticated()
             )
             .sessionManagement(session ->

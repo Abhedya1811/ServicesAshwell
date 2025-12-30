@@ -1,6 +1,9 @@
 package com.abhedya.packages.domain;
 
 import java.sql.Date;
+import java.time.LocalDate;
+
+import com.fasterxml.jackson.annotation.JsonFormat;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -46,8 +49,9 @@ public class Customer {
     @Column (name = "CUSTOMER_GENDER")
     private String customerGender;
 
-    @Column(name = "CUSTOMER_DOB")
-    private Date customerDob;
+   @Column(name = "CUSTOMER_DOB")
+   @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
+    private LocalDate customerDob;
 
     @Column(name = "CUSTOMER_AGE")
     private Integer customerAge;

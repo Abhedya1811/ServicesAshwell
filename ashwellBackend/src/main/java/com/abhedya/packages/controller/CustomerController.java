@@ -46,6 +46,7 @@ public class CustomerController {
                 (customer.getCustomerMiddleName() != null ? customer.getCustomerMiddleName() + " " : "") +
                 (customer.getCustomerLastName() != null ? customer.getCustomerLastName() : "")
             );
+            customer.setCustomerDob(customer.getCustomerDob());
             customer.setCustomerRegistrationDate(new Date(System.currentTimeMillis()));
             Customer savedCustomer = customerService.save(customer);
             return ResponseEntity.status(HttpStatus.CREATED).body(savedCustomer);

@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
+import { Navigate, useNavigate } from "react-router-dom";
+import axios from "axios";
 import GradientText from "../reactBits/GradientText.jsx";
 import DarkVeil from "../reactBits/DarkVeil.jsx";
 import AddCustomerBox from "../boxs/addCustomerBox.jsx";
@@ -8,49 +10,49 @@ const SITE_KEY = "PASTE_SITE_KEY_HERE";
 
 const Dashboard = () => {
   const [showBox, setShowBox] = useState(false);
+  const navigate = useNavigate();
   const [showLogin, setShowLogin] = useState(false);
 const [email, setEmail] = useState("");
 const [password, setPassword] = useState("");
 const [captchaToken, setCaptchaToken] = useState(null);
 const [loading, setLoading] = useState(false);
 const handleLogin = async () => {
+  console.log("LOGIN CLICKED");
+  let isSuccess = false;
+
   if (!email || !password) {
     alert("Username and password required");
     return;
   }
 
-  if (!captchaToken) {
-    alert("Please verify captcha");
-    return;
-  }
+  console.log("SENDING REQUEST", { email, password });
 
   try {
     setLoading(true);
-
+   
     const res = await axios.post(
       "http://localhost:8080/users/login",
-      {
-        email,
-        password,
-        captchaToken,
-      },
-      {
-        headers: {
-          "Content-Type": "application/json",
-        },
-      }
+      { email, password },
+      { headers: { "Content-Type": "application/json" } }
     );
+      if (res.data?.token) {
+      localStorage.setItem("token", res.data.token);
+      setShowLogin(false);
+      isSuccess = true;
+    }
 
-    localStorage.setItem("token", res.data.token);
-    alert("Login successful");
-
-    setShowLogin(false);
   } catch (err) {
-    alert("Invalid credentials or captcha");
+    alert("Invalid Credentials");
   } finally {
+    if(isSuccess){
+      navigate("/");
+    }
     setLoading(false);
+
   }
 };
+
+
 
 
 
@@ -148,7 +150,7 @@ const handleLogin = async () => {
             <input
               type="text"
               placeholder="Email ID"
-              value={username}
+              value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="w-full mb-4 px-4 py-3 rounded bg-black border border-cyan-400/30 text-white"
             />

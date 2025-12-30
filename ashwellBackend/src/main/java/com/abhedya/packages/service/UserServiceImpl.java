@@ -44,7 +44,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public User findByEmail(String email) {
         SearchTemplate st = new SearchTemplate().setSearchMode(SearchMode.EQUALS);
-        st.addCriterion(Restrictions.eq("email", email));
+        st.addCriterion(Restrictions.eq("userEmail", email));
         List<User> users = userRepository.findAll(SearchSpecifications.bySearchTemplate(st));
         return users.isEmpty() ? null : users.get(0);
     }

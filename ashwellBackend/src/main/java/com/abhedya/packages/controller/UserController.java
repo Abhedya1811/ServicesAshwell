@@ -16,7 +16,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.abhedya.packages.domain.LoginRequest;
 import com.abhedya.packages.domain.User;
-import com.abhedya.packages.repository.UserRepository;
 import com.abhedya.packages.service.UserService;
 import com.abhedya.packages.util.JwtUtil;
 
@@ -25,20 +24,19 @@ import com.abhedya.packages.util.JwtUtil;
 @CrossOrigin(origins = "http://localhost:5173")
 public class UserController {
 
-     @Autowired
+    @Autowired
     private JwtUtil jwtUtil;
 
     @Autowired
     private PasswordEncoder passwordEncoder;
 
     @Autowired
-    private UserRepository userRepository;
-
-    @Autowired
     private UserService userService;
 
     @PostMapping
     public ResponseEntity<String> saveStaff(@RequestBody User user) {
+        user.setUserPassword(passwordEncoder.encode(user.getUserPassword()));
+
         userService.save(user);
         return ResponseEntity.ok("Staff member saved successfully");
     }
@@ -50,7 +48,7 @@ public class UserController {
 
         if (!passwordEncoder.matches(request.getPassword(), user.getUserPassword())) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body("Invalid credentials");
+                    .body("Invalid Password");
         }
 
         String token = jwtUtil.generateToken(user.getUserEmail());
